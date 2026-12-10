@@ -1,0 +1,2 @@
+# jalaladin
+Strategy game demo
