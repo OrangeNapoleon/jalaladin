@@ -1,0 +1,28 @@
+#include <gtk/gtk.h>
+#include <stdio.h>
+#include "raylib.h"
+
+static void activate(GtkApplication *app, gpointer user_data)
+{
+    (void)user_data;
+
+    GtkWindow *window = gtk_application_get_active_window(app);
+    if (window == NULL) {
+        window = GTK_WINDOW(gtk_application_window_new(app));
+        gtk_window_set_title(window, "jalaladin");
+        gtk_window_set_default_size(window, 800, 600);
+        gtk_window_set_resizable(window, TRUE);
+    }
+
+    gtk_window_present(window);
+}
+
+int main(int argc, char **argv)
+{
+    GtkApplication *app = gtk_application_new(NULL, G_APPLICATION_DEFAULT_FLAGS);
+    g_signal_connect(app, "activate", G_CALLBACK(activate), NULL);
+
+    int status = g_application_run(G_APPLICATION(app), argc, argv);
+    g_object_unref(app);
+    return status;
+}
